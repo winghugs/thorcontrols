@@ -10,7 +10,6 @@ from widgets.main_controls import MainControlTab
 from widgets.blackout import BlackoutButton
 from style import InitStyle
 
-
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -35,18 +34,9 @@ class MainWindow(QMainWindow):
     def blackoutCancel(self):
         self.layout.setCurrentIndex(0)
 
-        
-        
-        
-
-
 app = QApplication(sys.argv)
 window = MainWindow()
 InitStyle().apply(window)
 window.show()
 app.exec()
 
-
-
-#SUBSYSTEM=="backlight", KERNEL=="ae94000.dsi.0", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
-#SUBSYSTEM=="backlight", KERNEL=="ae96000.dsi.0", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
