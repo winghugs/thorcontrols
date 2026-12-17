@@ -15,6 +15,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("ThorOverlay")
         self.setFixedSize(QSize(1240,1080))
+        self.setWindowFlag(Qt.WindowType.FramelessWindowHint, True)
         self.controlTab = MainControlTab(self)
         self.blackoutTab = BlackoutButton(self)
         self.controlTab.blackoutRequested.connect(self.blackoutReq)
@@ -35,6 +36,7 @@ class MainWindow(QMainWindow):
         self.layout.setCurrentIndex(0)
 
 app = QApplication(sys.argv)
+app.setApplicationName("ThorOverlay")
 window = MainWindow()
 InitStyle().apply(window)
 window.show()
