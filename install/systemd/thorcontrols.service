@@ -1,0 +1,14 @@
+[Unit]
+Description=Keeps overlay alive.
+After=graphical-session.target
+
+[Service]
+Type=simple
+User=deck
+ExecStart=/home/kip/.local/bin/thorcontrols
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+

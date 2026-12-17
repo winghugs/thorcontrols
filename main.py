@@ -6,8 +6,11 @@ os.environ["QT_ENABLE_HIGHDPI_SCALING"]= "0"
 from PySide6.QtCore import QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import  QApplication, QWidget, QMainWindow, QPushButton, QSlider, QVBoxLayout, QGridLayout, QHBoxLayout, QLabel, QStackedLayout
+from PySide6.QtDBus import QDBusAbstractAdaptor
 from widgets.main_controls import MainControlTab
 from widgets.blackout import BlackoutButton
+from backend.dbus_handler import WindowDBus
+
 from style import InitStyle
 
 class MainWindow(QMainWindow):
@@ -20,6 +23,7 @@ class MainWindow(QMainWindow):
         self.blackoutTab = BlackoutButton(self)
         self.controlTab.blackoutRequested.connect(self.blackoutReq)
         self.blackoutTab.blackoutCancelled.connect(self.blackoutCancel)
+        self.dbusAdaptor = WindowDBus(self)
         self.layout = QStackedLayout()
         self.layout.addWidget(self.controlTab)
         self.layout.addWidget(self.blackoutTab)
@@ -35,10 +39,22 @@ class MainWindow(QMainWindow):
     def blackoutCancel(self):
         self.layout.setCurrentIndex(0)
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        if hasattr(self, "dbusAdaptor"):
+            self.dbusAdaptor.visibilityChange.emit(True)
+            self.dbusAdaptor.windowShown.emit()
+
+    def hideEvent(self, event):
+        super().hideEvent(event)
+        if hasattr(self, "dbusAdaptor"):
+            self.dbusAdaptor.visibilityChange.emit(False)
+            self.dbusAdaptor.windowHidden.emit()
+
 app = QApplication(sys.argv)
 app.setApplicationName("ThorControls")
 window = MainWindow()
 InitStyle().apply(window)
-window.show()
+window.hide()
 app.exec()
 

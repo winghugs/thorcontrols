@@ -106,10 +106,8 @@ class WindowControls(QWidget):
         if self.overviewTimerCount > 12:
             self.overviewTimer.stop()
             self.kdeInvoke("Overview")
-            self.showFunction()
             return "timeout"
         if self.isOverviewUp():
             self.overviewTimer.start()
         elif not self.isOverviewUp():
             self.kdeInvoke(str(command))
-            self.showFunction()

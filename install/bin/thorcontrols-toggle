@@ -1,0 +1,2 @@
+#!/bin/bash
+gdbus call --session --dest com.winghugs.ThorControls --object-path /com/winghugs/ThorControls/Window --method com.winghugs.ThorControls.Window.toggleWindow

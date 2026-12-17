@@ -1,5 +1,4 @@
-widgets/__pycache__
-__pycache__
+*__pycache__
 main.spec
 main.bin
 .git
