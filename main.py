@@ -13,7 +13,7 @@ from style import InitStyle
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("ThorOverlay")
+        self.setWindowTitle("ThorControls")
         self.setFixedSize(QSize(1240,1080))
         self.setWindowFlag(Qt.WindowType.FramelessWindowHint, True)
         self.controlTab = MainControlTab(self)
@@ -36,7 +36,7 @@ class MainWindow(QMainWindow):
         self.layout.setCurrentIndex(0)
 
 app = QApplication(sys.argv)
-app.setApplicationName("ThorOverlay")
+app.setApplicationName("ThorControls")
 window = MainWindow()
 InitStyle().apply(window)
 window.show()
