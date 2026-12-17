@@ -1,1 +1,13 @@
+widgets/__pycache__
 __pycache__
+main.spec
+main.bin
+.git
+main.build
+main.dist
+main.onefile-build
+*.sync-conflict*
+.venv
+.vscode
+build
+dist

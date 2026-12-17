@@ -17,6 +17,8 @@ class DeviceControls(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
 
         # icon stuff
+
+
         iconNames = {
             "btIcon": ("mdi6.bluetooth", "mdi6.bluetooth-off"),
             "kbIcon": ("mdi6.keyboard", "mdi6.keyboard-off"),

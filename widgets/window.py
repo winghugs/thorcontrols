@@ -1,6 +1,5 @@
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QWidget, QPushButton, QGridLayout
-from pynput import mouse
 import qtawesome as qta
 import dbus
 import time
